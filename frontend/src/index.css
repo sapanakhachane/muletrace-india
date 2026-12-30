@@ -1,0 +1,136 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #050814;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 15% -10%, rgba(0, 229, 255, 0.11), transparent 60%),
+      radial-gradient(ellipse 70% 50% at 85% 0%, rgba(139, 92, 246, 0.13), transparent 55%),
+      radial-gradient(ellipse 60% 45% at 50% 100%, rgba(59, 130, 246, 0.08), transparent 65%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  .glass-card {
+    background: linear-gradient(145deg, rgba(13, 21, 45, 0.82), rgba(7, 12, 28, 0.72));
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(56, 189, 248, 0.14);
+    box-shadow: 0 12px 36px -14px rgba(0, 0, 0, 0.7);
+  }
+
+  .glass-card-hover {
+    @apply glass-card transition-all duration-300;
+  }
+
+  .glass-card-hover:hover {
+    border-color: rgba(0, 229, 255, 0.38);
+    box-shadow: 0 16px 42px -12px rgba(0, 229, 255, 0.16);
+    transform: translateY(-2px);
+  }
+
+  .cyber-grid {
+    background-image:
+      linear-gradient(rgba(56, 189, 248, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(56, 189, 248, 0.045) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-slate-950 transition-all duration-200;
+    background: linear-gradient(135deg, #00e5ff 0%, #3b82f6 55%, #8b5cf6 100%);
+    box-shadow: 0 0 22px rgba(0, 229, 255, 0.28);
+  }
+
+  .btn-primary:hover {
+    filter: brightness(1.08);
+    box-shadow: 0 0 30px rgba(0, 229, 255, 0.44);
+    transform: translateY(-1px);
+  }
+
+  .btn-primary:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-medium text-cyan-200 border border-cyan-400/30 bg-cyan-500/10 hover:bg-cyan-500/20 hover:border-cyan-300/60 transition-all duration-200;
+  }
+
+  .cyber-input {
+    @apply w-full rounded-xl bg-slate-950/70 border border-slate-700/70 px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-cyan-400/70 focus:ring-2 focus:ring-cyan-500/20 transition-all;
+  }
+
+  .text-gradient {
+    background: linear-gradient(120deg, #00e5ff 0%, #60a5fa 48%, #c084fc 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(5, 8, 20, 0.9);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.26);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 229, 255, 0.48);
+}
+
+/* React Flow dark theme tweaks */
+.react-flow__controls button {
+  background: rgba(12, 20, 43, 0.92) !important;
+  border-color: rgba(56, 189, 248, 0.2) !important;
+  color: #e2e8f0 !important;
+  fill: #e2e8f0 !important;
+}
+
+.react-flow__controls button:hover {
+  background: rgba(0, 229, 255, 0.18) !important;
+}
+
+.react-flow__minimap {
+  background: rgba(8, 14, 33, 0.9) !important;
+  border: 1px solid rgba(56, 189, 248, 0.2) !important;
+  border-radius: 12px !important;
+}
+
+.react-flow__attribution {
+  display: none !important;
+}
+
+/* Fade-in page transition */
+.page-enter {
+  animation: pageFade 0.35s ease-out;
+}
+
+@keyframes pageFade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
